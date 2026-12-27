@@ -1,0 +1,759 @@
+.tg-app {
+  --tg-chassis: #e6e3dc;
+  --tg-recess: #dad5cb;
+  --tg-plate: #efede8;
+  --tg-paper: #f7f5f0;
+  --tg-ink: #161614;
+  --tg-ink-2: #4f4d47;
+  --tg-ink-3: #6a675f;
+  --tg-rule: #b8b2a4;
+  --tg-vermilion: #c9301c;
+  --tg-vermilion-soft: #f1d9d4;
+  --tg-brass: #a86500;
+  --tg-brass-soft: #efe3cc;
+  --tg-forest: #24473b;
+
+  width: 100vw;
+  height: 100vh;
+  background: var(--tg-chassis);
+  color: var(--tg-ink);
+  font-family: 'IBM Plex Sans', sans-serif;
+  display: grid;
+  grid-template-rows: 54px minmax(0, 1fr) 108px 142px;
+  overflow: hidden;
+  position: relative;
+}
+
+.tg-app--demo {
+  grid-template-rows: 54px minmax(0, 1fr) 142px;
+}
+
+/* ================= TOP ENGRAVED CONTROL BAR ================= */
+.tg-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  background: var(--tg-plate);
+  border-bottom: 2px solid var(--tg-ink);
+  gap: 16px;
+}
+
+.tg-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-width: 0;
+}
+
+.tg-wordmark {
+  font-family: 'IBM Plex Sans Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 25px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.tg-tagline {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--tg-ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tg-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.tg-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 7px 12px;
+  background: var(--tg-paper);
+  color: var(--tg-ink);
+  border: 1.5px solid var(--tg-ink);
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.tg-btn:hover {
+  background: var(--tg-recess);
+}
+
+.tg-btn--solid {
+  background: var(--tg-ink);
+  color: var(--tg-paper);
+}
+
+.tg-btn--solid:hover {
+  background: #2f2e29;
+}
+
+.tg-btn--active {
+  background: var(--tg-forest);
+  color: var(--tg-paper);
+  border-color: var(--tg-forest);
+}
+
+.tg-btn--danger {
+  background: var(--tg-vermilion);
+  color: var(--tg-paper);
+  border-color: var(--tg-vermilion);
+}
+
+.tg-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 7px 13px;
+  border: 2px solid var(--tg-ink);
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.tg-switch.is-on {
+  background: var(--tg-forest);
+  color: var(--tg-paper);
+  border-color: var(--tg-forest);
+}
+
+.tg-switch.is-off {
+  background: var(--tg-vermilion);
+  color: var(--tg-paper);
+  border-color: var(--tg-vermilion);
+}
+
+.tg-switch-dot {
+  width: 9px;
+  height: 9px;
+  background: var(--tg-paper);
+}
+
+.tg-sim-stamp {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 6px 9px;
+  border: 1.5px solid var(--tg-ink-2);
+  color: var(--tg-ink-2);
+  white-space: nowrap;
+}
+
+/* ================= FULL-WIDTH SWITCHGEAR SCHEMATIC ================= */
+.tg-bay {
+  background: var(--tg-recess);
+  border-bottom: 2px solid var(--tg-ink);
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  position: relative;
+}
+
+.tg-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+@keyframes tgDashFlow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.tg-flow-live {
+  stroke-dasharray: 10 8;
+  animation: tgDashFlow 0.9s linear infinite;
+}
+
+/* ================= FLIGHT RECORDER DECK ================= */
+.tg-deck {
+  background: var(--tg-plate);
+  border-bottom: 2px solid var(--tg-ink);
+  padding: 10px 22px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tg-deck-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+
+.tg-caption-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tg-stage-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  background: var(--tg-ink);
+  color: var(--tg-paper);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tg-caption {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--tg-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tg-deck-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.tg-scrubber {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tg-beat-labels {
+  position: relative;
+  height: 18px;
+  margin: 0 10px;
+}
+
+.tg-beat {
+  position: absolute;
+  transform: translateX(-50%);
+  background: none;
+  border: none;
+  padding: 0 3px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--tg-ink-3);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tg-beat:first-child {
+  transform: translateX(0);
+}
+
+.tg-beat:last-child {
+  transform: translateX(-100%);
+}
+
+.tg-beat.is-cut {
+  color: var(--tg-vermilion);
+}
+
+.tg-beat.is-active {
+  color: var(--tg-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tg-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  background: var(--tg-recess);
+  border: 1.5px solid var(--tg-ink);
+  cursor: pointer;
+  margin: 0;
+}
+
+.tg-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 22px;
+  background: var(--tg-vermilion);
+  border: 2px solid var(--tg-ink);
+  cursor: ew-resize;
+}
+
+.tg-range::-moz-range-thumb {
+  width: 18px;
+  height: 22px;
+  background: var(--tg-vermilion);
+  border: 2px solid var(--tg-ink);
+  border-radius: 0;
+  cursor: ew-resize;
+}
+
+/* ================= TAMPERABLE SHA-256 STRIP LOG ================= */
+.tg-log {
+  background: var(--tg-paper);
+  display: grid;
+  grid-template-columns: 204px minmax(0, 1fr);
+  min-height: 0;
+}
+
+.tg-log.is-broken {
+  background: #fdf3f1;
+}
+
+.tg-log-head {
+  padding: 12px 16px;
+  border-right: 1.5px solid var(--tg-ink);
+  background: #efeae0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.tg-log-title {
+  font-family: 'IBM Plex Sans Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+}
+
+.tg-log-hint {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--tg-ink-2);
+  margin-top: 4px;
+}
+
+.tg-chain-ok {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--tg-forest);
+  text-transform: uppercase;
+}
+
+.tg-restore-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  background: var(--tg-vermilion);
+  color: var(--tg-paper);
+  border: none;
+  padding: 7px 9px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.tg-tape {
+  display: grid;
+  min-width: 0;
+}
+
+.tg-entry {
+  padding: 10px 12px;
+  border-right: 1px dashed var(--tg-rule);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  cursor: pointer;
+  opacity: 0.52;
+  transition: opacity 0.15s ease;
+}
+
+.tg-entry:last-child {
+  border-right: none;
+}
+
+.tg-entry--empty {
+  cursor: default;
+  opacity: 0.35;
+  background: transparent;
+}
+
+.tg-entry--empty:hover {
+  background: transparent;
+  opacity: 0.35;
+}
+
+.tg-entry.is-live {
+  opacity: 1;
+}
+
+.tg-entry:hover {
+  background: #ebe6da;
+  opacity: 1;
+}
+
+.tg-entry.is-hero.is-live {
+  background: var(--tg-vermilion-soft);
+  border-top: 4px solid var(--tg-vermilion);
+  padding-top: 6px;
+}
+
+.tg-entry.is-tampered {
+  opacity: 1;
+  background: #e9bab4;
+  border-top: 4px solid var(--tg-vermilion);
+  border-left: 4px solid var(--tg-vermilion);
+  padding-top: 6px;
+}
+
+.tg-entry.is-cascade {
+  opacity: 1;
+  background: #f5ddd9;
+  border-top: 4px dashed var(--tg-vermilion);
+  border-left: 2px dashed var(--tg-vermilion);
+  padding-top: 6px;
+}
+
+.tg-entry-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  color: var(--tg-ink-2);
+  white-space: nowrap;
+}
+
+.tg-entry-top span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tg-entry-tool {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--tg-ink);
+  margin-top: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tg-entry-target {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--tg-ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.tg-entry-verdict {
+  font-family: 'IBM Plex Sans Condensed', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tg-entry.is-hero .tg-entry-verdict,
+.tg-entry.is-tampered .tg-entry-verdict,
+.tg-entry.is-cascade .tg-entry-verdict {
+  color: var(--tg-vermilion);
+}
+
+.tg-entry-hash {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--tg-ink-2);
+  border-top: 1px solid var(--tg-rule);
+  padding-top: 4px;
+  margin-top: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tg-entry.is-tampered .tg-entry-hash,
+.tg-entry.is-cascade .tg-entry-hash {
+  color: var(--tg-vermilion);
+  font-weight: 600;
+}
+
+.tg-edit-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.tg-edit-box input {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  padding: 3px 5px;
+  border: 1px solid var(--tg-ink);
+  background: var(--tg-paper);
+}
+
+.tg-edit-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.tg-edit-actions button {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  padding: 3px 6px;
+  border: 1px solid var(--tg-ink);
+  background: var(--tg-ink);
+  color: var(--tg-paper);
+  cursor: pointer;
+}
+
+.tg-edit-actions button:last-child {
+  background: var(--tg-paper);
+  color: var(--tg-ink);
+}
+
+/* ================= DRAWERS / MODALS ================= */
+.tg-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(22, 22, 20, 0.58);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.tg-drawer {
+  width: 100%;
+  max-width: 760px;
+  background: var(--tg-paper);
+  color: var(--tg-ink);
+  border: 2.5px solid var(--tg-ink);
+  padding: 24px 26px;
+}
+
+.tg-drawer--narrow {
+  max-width: 520px;
+}
+
+.tg-drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1.5px solid var(--tg-ink);
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.tg-drawer-kicker {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--tg-ink-2);
+}
+
+.tg-drawer-title {
+  margin: 4px 0 0;
+  font-family: 'IBM Plex Sans Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: 0.01em;
+}
+
+.tg-honesty-bar {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  background: #efe3cc;
+  border-left: 4px solid var(--tg-brass);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.tg-presets,
+.tg-shell-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.tg-preset-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  padding: 6px 10px;
+  background: var(--tg-recess);
+  border: 1px solid var(--tg-ink);
+  color: var(--tg-ink);
+  cursor: pointer;
+}
+
+.tg-preset-btn:hover {
+  background: var(--tg-ink);
+  color: var(--tg-paper);
+}
+
+.tg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tg-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 0.8fr;
+  gap: 12px;
+}
+
+.tg-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tg-ink-2);
+}
+
+.tg-form input,
+.tg-form textarea {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  padding: 9px 10px;
+  border: 1.5px solid var(--tg-ink);
+  background: #ffffff;
+  color: var(--tg-ink);
+  resize: vertical;
+}
+
+.tg-preview-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 10px 12px;
+  background: #efede8;
+  border: 1px solid var(--tg-rule);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+}
+
+.tg-preview-k {
+  color: var(--tg-ink-2);
+}
+
+.tg-drawer-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* Shell X-Ray */
+.tg-mount-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.tg-mount-table th {
+  text-align: left;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tg-ink-2);
+  border-bottom: 1.5px solid var(--tg-ink);
+  padding: 6px 8px 6px 0;
+}
+
+.tg-mount-table td {
+  padding: 8px 8px 8px 0;
+  border-bottom: 1px solid var(--tg-rule);
+}
+
+.tg-mount-table tr[data-mounted='false'] {
+  background: #f6e7e4;
+}
+
+.tg-mount-table .mono {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+}
+
+.tg-shell-out {
+  background: #161614;
+  color: #f4f1ea;
+  padding: 14px 16px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.48;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.tg-shell-entry + .tg-shell-entry {
+  margin-top: 12px;
+  border-top: 1px solid #35342f;
+  padding-top: 10px;
+}
+
+.tg-shell-prompt {
+  color: #e4b482;
+  margin-bottom: 4px;
+}
+
+.tg-shell-out pre {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 1340px) {
+  .tg-tagline {
+    display: none;
+  }
+  .tg-caption {
+    font-size: 14px;
+  }
+}

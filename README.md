@@ -72,7 +72,7 @@ npm run preview
 - **Fonts imported in `src/main.jsx`:** `@fontsource/ibm-plex-sans`, `@fontsource/ibm-plex-sans-condensed`, `@fontsource/ibm-plex-mono`, `@fontsource/instrument-sans`, `@fontsource/newsreader`, `@fontsource/archivo`, `@fontsource/dm-mono` *(plus `@fontsource/jetbrains-mono` is listed in `package.json` but not imported)*.
 - **Browser APIs:** Web Crypto API (SHA-256) and Web Audio API (optional sound effects).
 - **AI tools used:** Built with Google Antigravity (AI coding assistant) for the mockup code, UI.
-- **Voiceover: recorded by the team.
+- **Voiceover:** recorded by the team.
 
 ## Team
 

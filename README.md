@@ -28,11 +28,12 @@ If both are **yes**, ToolGate cuts the tools' internet and blocks email **before
 
 - **Real (computed live in your browser):**
   - The SHA-256 hash chain (`src/sha256.js`) using the Web Crypto API (`crypto.subtle.digest`). Editing any Activity Record entry recomputes the chain and flags the edited row plus every row after it.
-  - Real UTC ISO-8601 timestamps recorded for each run, included in the hash input and JSON report export.
   - Interactive UI physics (draggable internet switch, timeline scrubber, Ghost Diff overlay, keyboard shortcuts, and optional Web Audio API mechanical sounds).
   - Fully offline execution with zero outbound network requests (no `fetch`, `XMLHttpRequest`, or `WebSocket` calls).
 - **Simulated:**
-  - The AI assistant, AI model connection, tools, Docker sandbox, mount table inspector, internet cut-off, email/upload attempts, leaked byte counts (`412 B` / `824 B`), incident report, and attack detection (deterministic keyword rules in `src/simulation.js`).
+  - The AI assistant, AI model connection, tools, Docker sandbox, mount table inspector, internet cut-off, email/upload attempts, leaked byte counts (`412 B` / `824 B`), and incident report.
+  - Event timestamps are generated from the session start time and the animation timeline. They are included in the hash, but are not logged from real events.
+  - The simulated AI uses keyword rules to decide how to react to a typed invoice. ToolGate itself does not detect attacks: it treats every outside file as untrusted.
   - All names, keys, Aadhaar/PAN/UPI values, and `.example` addresses are fake demo placeholders.
 
 ## Planned for the hackathon
